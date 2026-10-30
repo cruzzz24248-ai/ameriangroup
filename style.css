@@ -43,8 +43,8 @@ h2{font-size:clamp(1.9rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.03em;f
 /* Controles del nav */
 .nav-actions{justify-self:end;display:flex;align-items:center;gap:8px}
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg2)}
-.seg button{border:0;background:none;color:var(--mute);font:600 .78rem/1 'DM Sans',sans-serif;padding:8px 10px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg a{display:inline-flex;align-items:center;text-decoration:none;border:0;background:none;color:var(--mute);font:600 .78rem/1 'DM Sans',sans-serif;padding:8px 10px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}
+.seg a[aria-current=true]{background:var(--ink);color:var(--bg)}
 .icon-btn,.menu-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;position:relative}
 .icon-btn{display:grid;place-items:center}
 .icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -97,9 +97,8 @@ h1 span:nth-child(2){animation-delay:.1s}h1 span:nth-child(3){animation-delay:.2
 
 .lg{display:flex;align-items:center;height:var(--logo-h);font:800 calc(var(--logo-h)*.55)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--mute);opacity:.75;white-space:nowrap;transition:opacity .3s}
 .lg:hover{opacity:1}
-.lg:has(img,svg){opacity:1}
-.lg svg{height:100%;width:auto;max-width:var(--logo-max-w);display:block}
-.lk{fill:#000}[data-theme=dark] .lk{fill:#fff} /* partes del logo que pasan a blanco en modo oscuro */
+.lg:has(img){opacity:1}
+.lg .dk{display:none}[data-theme=dark] .lg .lt{display:none}[data-theme=dark] .lg .dk{display:block} /* logo del modo claro / logo del modo oscuro */
 .lg img{height:100%;width:auto;max-width:var(--logo-max-w);object-fit:contain}
 @keyframes slide{to{transform:translateX(-50%)}}
 
@@ -125,7 +124,7 @@ h1 span:nth-child(2){animation-delay:.1s}h1 span:nth-child(3){animation-delay:.2
 .meta{position:relative;padding:22px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
 .v3+.meta{background:none;color:var(--ink)}
 .meta b{font-size:1.25rem}.meta span{font-size:.85rem;opacity:.8}
-.card.all{border:1px solid var(--line);padding:26px;justify-content:space-between;grid-column:2/4}
+.card.all{border:1px solid var(--line);padding:26px;justify-content:space-between}
 .card.all span{color:var(--mute)}.card.all b{font-size:clamp(1.7rem,3.2vw,2.6rem);letter-spacing:-.03em}
 
 /* Método (banda oscura) */
@@ -275,3 +274,5 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 1
 .ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .channels a:hover .ico{background:var(--brand);border-color:var(--brand);color:#fff;transform:translateY(-2px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.vis.brand{display:grid;place-items:center;color:#fff}.vis.brand .cn{font:800 clamp(1.5rem,2.6vw,2.2rem)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;text-align:center;padding:0 16px}.vis.brand u{position:absolute;top:16px;right:18px;text-decoration:none;opacity:.7}

@@ -3,15 +3,16 @@
   const CONFIG = {
     whatsapp: '5493511234567',            // solo números, con código de país
     whatsappLabel: '+54 9 351 123 4567',  // cómo se muestra
-    email: 'hola@amerian.group',
+    email: 'ameriangroup@gmail.com',
     instagram: 'amerian.group',
-    // Logos de clientes. Si "logo" queda vacío se muestra el nombre en texto.
-    // Cada { name: '', logo: '' } es un lugar vacío. Completá logo (ruta de la imagen) o name (texto).
-    // Los logos se muestran con sus colores originales, sin cambios por modo claro/oscuro.
+    // Logos de clientes. Cada cliente tiene dos versiones, una por modo:
+    //   light = logo para el MODO CLARO (fondo blanco)   dark = logo para el MODO OSCURO (fondo negro)
+    // Si un logo se ve bien en ambos modos, alcanza con  logo: 'ruta'  (se usa el mismo en los dos).
+    // Cada { name: '', light: '', dark: '' } vacío es un lugar libre. Los archivos van en img/logos/.
     clientes: [
-      { inline: 'amby-house' },   // logo en SVG (ver logos.js): letras negras pasan a blanco en modo oscuro
-      { name: 'Pintegral', logo: 'img/logos/pintegral.png' }, { name: '', logo: '' }, { name: '', logo: '' },
-      { name: '', logo: '' }, { name: '', logo: '' }, { name: '', logo: '' }, { name: '', logo: '' }
+      { name: 'Amby House', light: '/img/logos/amby-house-modo-claro.svg', dark: '/img/logos/amby-house-modo-oscuro.svg' },
+      { name: 'Pintegral', logo: '/img/logos/pintegral.webp'}, { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' },
+      { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' }
     ]
   };
   /* ========================================================= */
@@ -39,13 +40,19 @@
   $$('[data-wa-label]').forEach(s => s.textContent = CONFIG.whatsappLabel);
   $$('[data-mail]').forEach(a => { a.href = `mailto:${CONFIG.email}`; $('.lbl', a).textContent = CONFIG.email; });
   $$('[data-ig]').forEach(a => { a.href = `https://instagram.com/${CONFIG.instagram}`; $('.lbl', a).textContent = `@${CONFIG.instagram}`; });
-  const logos = CONFIG.clientes.map(c => `<span class="lg${c.logo || c.name || c.inline ? '' : ' slot'}">${c.inline && window.LOGOS && window.LOGOS[c.inline] ? window.LOGOS[c.inline] : c.logo ? `<img src="${c.logo}" alt="${c.name}" loading="lazy">` : (c.name || '')}</span>`).join('');
+  const logoHTML = c => {
+    const l = c.light || c.logo || c.dark, d = c.dark || c.logo || c.light;
+    if (!l) return `<span class="lg${c.name ? '' : ' slot'}">${c.name || ''}</span>`;
+    const img = (src, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${src}" alt="${cls === 'dk' ? '' : c.name || ''}" loading="lazy">`;
+    return `<span class="lg">${l === d ? img(l) : img(l, 'lt') + img(d, 'dk')}</span>`;
+  };
+  const reales = CONFIG.clientes.filter(c => c.name || c.logo || c.light || c.dark);
+  const rep = Math.max(1, Math.ceil(8 / Math.max(1, reales.length)));
+  const logos = Array(rep).fill(reales.map(logoHTML).join('')).join('');
   $('#clients').innerHTML = `<div>${logos}${logos}</div>`;
 
   /* ---------- Idioma (automático por navegador, manual con ES/EN) ---------- */
-  $$('[data-i18n]').forEach(el => el.dataset.es = el.innerHTML);
-  const desc = $('meta[name=description]'), esDesc = desc.content;
-  let lang = root.lang === 'en' ? 'en' : 'es';
+    let lang = root.lang.startsWith('en') ? 'en' : 'es';
   /* ---------- Títulos: cada palabra sube al aparecer ---------- */
   function splitHeadings() {
     if (reduce) return;
@@ -68,14 +75,8 @@
     });
   }
 
-  const setLang = (l, save) => {
-    lang = l; root.lang = l; if (save) store.set('lang', l);
-    $$('[data-i18n]').forEach(el => { el.innerHTML = l === 'en' ? (window.EN[el.dataset.i18n] ?? el.dataset.es) : el.dataset.es; });
-    desc.content = l === 'en' ? window.EN.desc : esDesc;
-    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
-    syncLabels(); splitHeadings(); requestAnimationFrame(updateInd);
-  };
-  $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  /* El idioma ya no se traduce con JS: cada idioma es su propia página (/ y /en/) */
+  const setLang = () => { syncLabels(); splitHeadings(); requestAnimationFrame(updateInd); };
 
   /* ---------- Tema (sigue al sistema hasta que alguien lo toca) ---------- */
   const mq = matchMedia('(prefers-color-scheme: dark)');
@@ -219,6 +220,6 @@
     setTimeout(() => intro.remove(), 2600);
   }
 
-  setLang(lang, false);
+  setLang();
   setTheme(root.dataset.theme || (mq.matches ? 'dark' : 'light'), false);
 })();
