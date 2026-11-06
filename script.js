@@ -9,10 +9,15 @@
     //   light = logo para el MODO CLARO (fondo blanco)   dark = logo para el MODO OSCURO (fondo negro)
     // Si un logo se ve bien en ambos modos, alcanza con  logo: 'ruta'  (se usa el mismo en los dos).
     // Cada { name: '', light: '', dark: '' } vacío es un lugar libre. Los archivos van en img/logos/.
+    // Orden pensado para que Amby House y Amby construcción (proyectos distintos) no queden juntos.
+    // s = escala opcional del logo (1 = normal). Subila si un logo se ve chico, bajala si se ve enorme.
     clientes: [
       { name: 'Amby House', light: '/img/logos/amby-house-modo-claro.svg', dark: '/img/logos/amby-house-modo-oscuro.svg' },
-      { name: 'Pintegral', logo: '/img/logos/pintegral.webp'}, { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' },
-      { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' }, { name: '', light: '', dark: '' }
+      { name: 'Resuelve Inmueble', light: '/img/logos/resuelve-modo-claro.webp', dark: '/img/logos/resuelve-modo-oscuro.webp' },
+      { name: 'Pádel Club', light: '/img/logos/padel-club-modo-claro.webp', dark: '/img/logos/padel-club-modo-oscuro.webp', s: 1.15 },
+      { name: 'Amby construcción modular', light: '/img/logos/amby-construccion-modo-claro.webp', dark: '/img/logos/amby-construccion-modo-oscuro.webp' },
+      { name: 'Diverty Park', logo: '/img/logos/diverty-park.webp', s: 1.1 },
+      { name: 'Pintegral', logo: '/img/logos/pintegral.webp', s: 1.3 }
     ]
   };
   /* ========================================================= */
@@ -44,7 +49,7 @@
     const l = c.light || c.logo || c.dark, d = c.dark || c.logo || c.light;
     if (!l) return `<span class="lg${c.name ? '' : ' slot'}">${c.name || ''}</span>`;
     const img = (src, cls) => `<img${cls ? ` class="${cls}"` : ''} src="${src}" alt="${cls === 'dk' ? '' : c.name || ''}" loading="lazy">`;
-    return `<span class="lg">${l === d ? img(l) : img(l, 'lt') + img(d, 'dk')}</span>`;
+    return `<span class="lg"${c.s ? ` style="--s:${c.s}"` : ''}>${l === d ? img(l) : img(l, 'lt') + img(d, 'dk')}</span>`;
   };
   const reales = CONFIG.clientes.filter(c => c.name || c.logo || c.light || c.dark);
   const rep = Math.max(1, Math.ceil(8 / Math.max(1, reales.length)));

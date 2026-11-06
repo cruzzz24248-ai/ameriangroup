@@ -95,7 +95,7 @@ h1 span:nth-child(2){animation-delay:.1s}h1 span:nth-child(3){animation-delay:.2
 .marquee>div{display:flex;align-items:center;gap:var(--logo-gap);width:max-content;padding-right:var(--logo-gap);animation:slide 32s linear infinite}
 .marquee:hover>div{animation-play-state:paused}
 
-.lg{display:flex;align-items:center;height:var(--logo-h);font:800 calc(var(--logo-h)*.55)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--mute);opacity:.75;white-space:nowrap;transition:opacity .3s}
+.lg{display:flex;align-items:center;height:calc(var(--logo-h)*var(--s,1));font:800 calc(var(--logo-h)*.55)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em;color:var(--mute);opacity:.75;white-space:nowrap;transition:opacity .3s}
 .lg:hover{opacity:1}
 .lg:has(img){opacity:1}
 .lg .dk{display:none}[data-theme=dark] .lg .lt{display:none}[data-theme=dark] .lg .dk{display:block} /* logo del modo claro / logo del modo oscuro */
