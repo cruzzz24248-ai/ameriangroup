@@ -91,15 +91,15 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.data
   <div class="hero-copy">
     <p class="tag">Marketing y transformación empresarial</p>
     <h1><span>No hacemos</span> <span>más de lo</span> <span class="pink">mismo.</span></h1>
-    <p class="lead">Estrategia, creatividad y tecnología para empresas que buscan ir más allá. Desde Argentina y USA, para todo el mundo.</p>
+    <p class="lead">Estrategia, marca, redes y web para empresas que quieren crecer con método.</p>
     <div class="cta-row">
       <a href="#contacto" class="btn"><span>Hablemos de tu proyecto</span></a>
       <a href="#casos" class="btn ghost">Ver casos</a>
     </div>
+    <ul class="proof"><li>+3 años de experiencia</li><li>Argentina · USA</li></ul>
   </div>
   <div class="hero-art" id="art" aria-hidden="true">
     <svg viewBox="402 405 759 752"><path class="arc" d="M402 634H506A420 420 0 0 1 926 1054V1156" pathLength="1"/><circle class="dot" id="dot" cx="1039" cy="526" r="121.5"/></svg>
-    <span class="chip c1">+3 años</span><span class="chip c2">Argentina · USA</span>
   </div>
 </div></section>
 
@@ -112,11 +112,16 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.data
     <h2>No se trata de hacer más. Se trata de hacer que <em>cada acción tenga sentido.</em></h2></div>
     <p class="mute">Somos una agencia de marketing estratégico que combina análisis, creatividad y tecnología. Primero entendemos tu negocio; después diseñamos, ejecutamos y medimos, para que el crecimiento de tu marca sea real y no solo se vea bien.</p>
   </div>
-  <dl class="facts" data-stagger>
-      <div><dt class="plus" data-count="3">3</dt><dd><b>años</b>impulsando el crecimiento de empresas</dd></div>
-      <div><dt data-count="2">2</dt><dd><b>países</b>Argentina y USA, un mismo equipo</dd></div>
-      <div><dt data-count="4">4</dt><dd><b>áreas integradas</b>estrategia, marca, marketing digital y transformación digital</dd></div>
-  </dl>
+  <div class="eq" data-stagger>
+    <div><h3>Análisis</h3><p>Entendemos tu negocio, tu mercado y tus números antes de proponer nada.</p></div><span class="op" aria-hidden="true">+</span><div><h3>Creatividad</h3><p>Ideas y diseño con intención: cada pieza responde a un objetivo.</p></div><span class="op" aria-hidden="true">+</span><div><h3>Tecnología</h3><p>Web, herramientas y automatización que sostienen lo que construimos.</p></div><span class="op" aria-hidden="true">=</span><div class="res"><h3>Crecimiento real</h3><p>Que se mide, no solo se ve bien.</p></div>
+  </div>
+  <!-- PENDIENTE (equipo): bloque oculto hasta tener fotos. Subí las fotos a /img/equipo/ (cuadradas, mínimo 800x800, en .webp), completá nombre, cargo e Instagram, y borrá esta línea y la de cierre para mostrarlo. Duplicá o quitá tarjetas según cuántos sean.
+  <div class="team"><h3 class="team-tag">Las personas detrás</h3><div class="team-grid" data-stagger>
+    <article class="person"><div class="ph"><img src="/img/equipo/nombre.webp" alt="Nombre Apellido" loading="lazy"></div><h3>Nombre Apellido</h3><p>Cargo</p><a href="https://instagram.com/usuario" target="_blank" rel="noopener">@usuario</a></article>
+    <article class="person"><div class="ph"><img src="/img/equipo/nombre.webp" alt="Nombre Apellido" loading="lazy"></div><h3>Nombre Apellido</h3><p>Cargo</p><a href="https://instagram.com/usuario" target="_blank" rel="noopener">@usuario</a></article>
+    <article class="person"><div class="ph"><img src="/img/equipo/nombre.webp" alt="Nombre Apellido" loading="lazy"></div><h3>Nombre Apellido</h3><p>Cargo</p><a href="https://instagram.com/usuario" target="_blank" rel="noopener">@usuario</a></article>
+  </div></div>
+  -->
 </div></section>
 
 <section class="sec reveal" id="servicios"><div class="wrap">
@@ -130,23 +135,34 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.data
 </div></section>
 
 <section class="sec reveal" id="casos"><div class="wrap">
-  <div class="sec-head"><h2>Marcas que crecen con nosotros</h2><p class="mute">Empresas que nos confiaron su estrategia y hoy avanzan con más claridad.</p></div>
-  <div class="grid" data-stagger>
-    <a href="https://amby-nine.vercel.app" class="card tall" target="_blank" rel="noopener" aria-label="Amby"><div class="vis brand" style="background:#141414"><span class="cn">Amby</span><u aria-hidden="true">↗</u></div><div class="meta"><b>Amby</b><span>Sitio web y configurador online · Construcción modular</span></div></a>
-    <a href="https://resuelveinmueble.vercel.app" class="card" target="_blank" rel="noopener" aria-label="Resuelve Inmueble"><div class="vis brand" style="background:#0c2233"><span class="cn">Resuelve Inmueble</span><u aria-hidden="true">↗</u></div><div class="meta"><b>Resuelve Inmueble</b><span>Sitio web · Servicios inmobiliarios</span></div></a>
-    <a href="https://divertypark.vercel.app" class="card" target="_blank" rel="noopener" aria-label="Diverty Park"><div class="vis brand" style="background:#0B3D91"><span class="cn">Diverty Park</span><u aria-hidden="true">↗</u></div><div class="meta"><b>Diverty Park</b><span>Sitio web · Eventos infantiles</span></div></a>
-    <a href="https://gpadel-two.vercel.app" class="card" target="_blank" rel="noopener" aria-label="GPadel"><div class="vis brand" style="background:#12372a"><span class="cn">GPadel</span><u aria-hidden="true">↗</u></div><div class="meta"><b>GPadel</b><span>Sitio web · Club de pádel y pickleball</span></div></a>
-    <a href="#contacto" class="card all"><span>¿La próxima sos vos?</span><b>Sumá tu marca</b></a>
+  <div class="sec-head"><h2>Marcas que crecen con nosotros</h2><p class="mute">Estrategia, marca, redes y web de punta a punta: así trabajamos con cada una de estas marcas.</p></div>
+  <div class="cases" data-stagger>
+    <article class="case feat" style="--c:#6b6b75"><div class="cv"><span class="lg" style="--s:1.1"><img class="lt" src="/img/logos/amby-house-modo-claro.svg" alt="Amby House" loading="lazy"><img class="dk" src="/img/logos/amby-house-modo-oscuro.svg" alt="" loading="lazy"></span></div><div class="cb"><h3>Amby House</h3><p>Construcción en contenedores · +100 proyectos entregados</p><!-- RESULTADO (opcional): cuando tengas un dato real, descomentá y completá
+      <p class="res"><b>+00%</b> qué mejoró y en cuánto tiempo</p> -->
+<div class="acts"><a class="go" href="https://ambyhouse.vercel.app" target="_blank" rel="noopener" aria-label="Ver sitio web: Amby House">Ver sitio web</a><a class="ig" href="https://instagram.com/ambyhouse.arg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg><span>@ambyhouse.arg</span></a></div></div></article>
+    <article class="case" style="--c:#8a7a5a"><div class="cv"><span class="lg" style="--s:1"><img class="lt" src="/img/logos/amby-construccion-modo-claro.webp" alt="Amby" loading="lazy"><img class="dk" src="/img/logos/amby-construccion-modo-oscuro.webp" alt="" loading="lazy"></span></div><div class="cb"><h3>Amby</h3><p>Construcción modular en steel frame</p><!-- RESULTADO (opcional): cuando tengas un dato real, descomentá y completá
+      <p class="res"><b>+00%</b> qué mejoró y en cuánto tiempo</p> -->
+<div class="acts"><a class="go" href="https://amby-nine.vercel.app" target="_blank" rel="noopener" aria-label="Ver sitio web: Amby">Ver sitio web</a><a class="ig" href="https://instagram.com/amby.arg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg><span>@amby.arg</span></a></div></div></article>
+    <article class="case" style="--c:#1f7fb5"><div class="cv"><span class="lg" style="--s:1"><img class="lt" src="/img/logos/resuelve-modo-claro.webp" alt="Resuelve Inmueble" loading="lazy"><img class="dk" src="/img/logos/resuelve-modo-oscuro.webp" alt="" loading="lazy"></span></div><div class="cb"><h3>Resuelve Inmueble</h3><p>Servicios inmobiliarios</p><!-- RESULTADO (opcional): cuando tengas un dato real, descomentá y completá
+      <p class="res"><b>+00%</b> qué mejoró y en cuánto tiempo</p> -->
+<div class="acts"><a class="go" href="https://resuelveinmueble.vercel.app" target="_blank" rel="noopener" aria-label="Ver sitio web: Resuelve Inmueble">Ver sitio web</a><a class="ig" href="https://instagram.com/resuelveinmueble" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg><span>@resuelveinmueble</span></a></div></div></article>
+    <article class="case" style="--c:#2f6fe0"><div class="cv"><span class="lg" style="--s:1.1"><img src="/img/logos/diverty-park.webp" alt="Diverty Park" loading="lazy"></span></div><div class="cb"><h3>Diverty Park</h3><p>Eventos infantiles</p><!-- RESULTADO (opcional): cuando tengas un dato real, descomentá y completá
+      <p class="res"><b>+00%</b> qué mejoró y en cuánto tiempo</p> -->
+<div class="acts"><a class="go" href="https://divertypark.vercel.app" target="_blank" rel="noopener" aria-label="Ver sitio web: Diverty Park">Ver sitio web</a><a class="ig" href="https://instagram.com/divertypark.ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg><span>@divertypark.ar</span></a></div></div></article>
+    <article class="case" style="--c:#1f9d6b"><div class="cv"><span class="lg" style="--s:1.15"><img class="lt" src="/img/logos/padel-club-modo-claro.webp" alt="GPadel" loading="lazy"><img class="dk" src="/img/logos/padel-club-modo-oscuro.webp" alt="" loading="lazy"></span></div><div class="cb"><h3>GPadel</h3><p>Club de pádel y pickleball</p><!-- RESULTADO (opcional): cuando tengas un dato real, descomentá y completá
+      <p class="res"><b>+00%</b> qué mejoró y en cuánto tiempo</p> -->
+<div class="acts"><a class="go" href="https://gpadel-two.vercel.app" target="_blank" rel="noopener" aria-label="Ver sitio web: GPadel">Ver sitio web</a><a class="ig" href="https://instagram.com/gpadel_club" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".7" fill="currentColor"/></svg><span>@gpadel_club</span></a></div></div></article>
+    <div class="case cta"><div><span class="mute">¿La próxima sos vos?</span><b>Sumá tu marca</b></div><a href="#contacto" class="btn">Hablemos</a></div>
   </div>
 </div></section>
 
-<section class="band reveal" id="metodo"><div class="wrap">
-  <div class="sec-head"><h2>Cómo trabajamos</h2><p>Un proceso simple, de la idea a los resultados.</p></div>
-  <ol class="steps" data-stagger>
-    <li><b>1</b><h3>Entender</h3><p>Análisis y diagnóstico de tu negocio.</p></li>
-    <li><b>2</b><h3>Definir</h3><p>Estrategia y planificación.</p></li>
-    <li><b>3</b><h3>Ejecutar</h3><p>Creatividad y desarrollo.</p></li>
-    <li><b>4</b><h3>Optimizar</h3><p>Medición y crecimiento.</p></li>
+<section class="band reveal" id="metodo"><div class="wrap method">
+  <div class="m-head"><h2>Cómo trabajamos</h2><p>Un proceso simple, de la idea a los resultados.</p></div>
+  <ol class="flow" id="flow" data-stagger><i class="track" aria-hidden="true"></i><i class="fill" aria-hidden="true"></i><i class="head" aria-hidden="true"></i>
+    <li><span class="n">1</span><div><h3>Entender</h3><p class="lede">Análisis y diagnóstico de tu negocio.</p><p>Conocemos tu marca, tu mercado y lo que querés lograr antes de proponer nada.</p><ul class="chips"><li>Diagnóstico</li><li>Objetivos</li></ul></div></li>
+    <li><span class="n">2</span><div><h3>Definir</h3><p class="lede">Estrategia y planificación.</p><p>Elegimos el posicionamiento y armamos un plan con metas que se puedan medir.</p><ul class="chips"><li>Posicionamiento</li><li>Plan de acción</li></ul></div></li>
+    <li><span class="n">3</span><div><h3>Ejecutar</h3><p class="lede">Creatividad y desarrollo.</p><p>Producimos el contenido, las campañas y la web, todo con una misma línea.</p><ul class="chips"><li>Contenido</li><li>Pauta</li><li>Web</li></ul></div></li>
+    <li><span class="n">4</span><div><h3>Optimizar</h3><p class="lede">Medición y crecimiento.</p><p>Medimos qué funciona, ajustamos lo que no y te lo contamos con claridad.</p><ul class="chips"><li>Reportes</li><li>Mejora continua</li></ul></div></li>
   </ol>
 </div></section>
 
@@ -160,26 +176,18 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.data
 </div></section>
 -->
 
-<!-- PENDIENTE (equipo): sección oculta hasta tener contenido real. Para mostrarla, borrá esta línea y la de cierre.
-<section class="sec reveal" id="equipo"><div class="wrap">
-  <div class="sec-head"><h2>Personas reales, ideas grandes.</h2><p class="mute">Un equipo joven y multidisciplinario. Reemplazá estos espacios con las fotos del equipo.</p></div>
-  <!- - Para cada persona: reemplazá <div class="ph">N</div> por <img class="ph" src="img/equipo/nombre.jpg" alt="Nombre"> - ->
-  <div class="people" data-stagger>
-    <figure><div class="ph">N</div><figcaption><b>Nombre Apellido</b><span>Dirección estratégica</span></figcaption></figure>
-    <figure><div class="ph">N</div><figcaption><b>Nombre Apellido</b><span>Creatividad y diseño</span></figcaption></figure>
-    <figure><div class="ph">N</div><figcaption><b>Nombre Apellido</b><span>Marketing digital</span></figcaption></figure>
-    <figure><div class="ph">N</div><figcaption><b>Nombre Apellido</b><span>Tecnología</span></figcaption></figure>
-  </div>
-</div></section>
--->
-
 <section class="sec reveal" id="faq"><div class="wrap faq">
-  <h2>Preguntas frecuentes</h2>
-  <div>
-    <details><summary>¿Con qué tipo de empresas trabajan?</summary><p>Con empresas y marcas de distintos rubros que quieren ordenar su estrategia, comunicar mejor y crecer con método.</p></details>
-    <details><summary>¿Trabajan con clientes fuera de Argentina?</summary><p>Sí. Somos un equipo con presencia en Argentina y USA, y trabajamos de forma remota con marcas de cualquier lugar.</p></details>
-    <details><summary>¿Se puede contratar un solo servicio?</summary><p>Sí, aunque los mejores resultados llegan cuando estrategia, marca y digital trabajan integrados. Lo definimos juntos en la primera charla.</p></details>
+  <div class="faq-l"><h2>Preguntas frecuentes</h2><p class="mute">Lo que más nos preguntan antes de empezar.</p>
+    <div class="faq-cta"><b>¿Tenés otra duda?</b><a data-wa target="_blank" rel="noopener" class="btn">Escribinos por WhatsApp</a></div></div>
+  <div class="faq-list">
+    <details open><summary>¿Con qué tipo de empresas trabajan?</summary><p>Con empresas y marcas de distintos rubros que quieren ordenar su estrategia, comunicar mejor y crecer con método.</p></details>
     <details><summary>¿Cómo empezamos?</summary><p>Nos escribís, hacemos una primera conversación para entender tu negocio y te proponemos un plan de trabajo.</p></details>
+    <details><summary>¿Se puede contratar un solo servicio?</summary><p>Sí, aunque los mejores resultados llegan cuando estrategia, marca y digital trabajan integrados. Lo definimos juntos en la primera charla.</p></details>
+    <details><summary>¿Manejan las redes sociales de mi marca?</summary><p>Sí. Nos encargamos de la estrategia, el contenido y la pauta, y te mostramos con reportes claros qué funciona y qué no.</p></details>
+    <details><summary>¿También hacen la página web?</summary><p>Sí. La web es parte de la transformación digital y la pensamos junto con tu estrategia y tu marca, para que todo comunique lo mismo.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que necesite tu marca. Después de la primera charla te enviamos una propuesta clara, con alcance y valores, para que decidas con toda la información.</p></details>
+    <details><summary>¿Cuándo se ven los resultados?</summary><p>Depende del objetivo y del canal. En la primera charla definimos metas e indicadores para medir el avance desde el comienzo, sin promesas mágicas.</p></details>
+    <details><summary>¿Trabajan con clientes fuera de Argentina?</summary><p>Sí. Somos un equipo con presencia en Argentina y USA, y trabajamos de forma remota con marcas de cualquier lugar.</p></details>
   </div>
 </div></section>
 
@@ -197,6 +205,7 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.data
   <form id="form" novalidate>
     <label><span>Nombre</span><input name="nombre" required autocomplete="name"></label>
     <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+    <fieldset class="pills"><legend>¿Qué necesitás?</legend><label><input type="radio" name="servicio" value="Estrategia"><span>Estrategia</span></label><label><input type="radio" name="servicio" value="Marca"><span>Marca</span></label><label><input type="radio" name="servicio" value="Redes y contenido"><span>Redes y contenido</span></label><label><input type="radio" name="servicio" value="Web"><span>Web</span></label><label><input type="radio" name="servicio" value="Todavía no sé"><span>Todavía no sé</span></label></fieldset>
     <label><span>Contanos tu proyecto</span><textarea name="mensaje" rows="4" required></textarea></label>
     <button class="btn" type="submit"><span>Enviar por WhatsApp</span></button>
     <p class="note" id="note" role="status"></p>
@@ -207,10 +216,14 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.data
 <a class="wa" id="waFloat" data-wa target="_blank" rel="noopener"><i></i><span>Escribinos</span></a>
 
 <footer><div class="wrap foot">
-  <a href="#inicio" class="logo"><svg viewBox="402 405 759 752" width="24" height="24" aria-hidden="true"><path d="M402 634H506A420 420 0 0 1 926 1054V1156" fill="none" stroke="currentColor" stroke-width="178"/><circle cx="1039" cy="526" r="121.5" fill="var(--brand)"/></svg><span>AMERIAN</span></a>
-  <p>Estrategia, creatividad y crecimiento.</p>
-  <small>© 2026 Amerian Group. Todos los derechos reservados.</small>
-</div></footer>
+  <div class="foot-top">
+    <div class="foot-brand"><a href="#inicio" class="logo"><svg viewBox="402 405 759 752" width="24" height="24" aria-hidden="true"><path d="M402 634H506A420 420 0 0 1 926 1054V1156" fill="none" stroke="currentColor" stroke-width="178"/><circle cx="1039" cy="526" r="121.5" fill="var(--brand)"/></svg><span>AMERIAN</span></a><p>Estrategia, creatividad y crecimiento.</p></div>
+    <nav class="foot-col" aria-label="Navegación"><h4>Navegación</h4><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#casos">Casos</a><a href="#metodo">Método</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
+    <div class="foot-col"><h4>Contacto</h4><a data-wa target="_blank" rel="noopener"><span data-wa-label></span></a><a data-mail><span class="lbl"></span></a><a data-ig target="_blank" rel="noopener"><span class="lbl"></span></a></div>
+  </div>
+  <div class="foot-bot"><small>© 2026 Amerian Group. Todos los derechos reservados.</small><span>Argentina · USA</span><a href="#inicio" class="to-top">Volver arriba ↑</a></div>
+</div>
+<div class="foot-mark" aria-hidden="true">AMERIAN</div></footer>
 
 <script src="/script.js"></script>
 </body>

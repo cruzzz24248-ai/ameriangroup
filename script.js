@@ -162,7 +162,7 @@
     });
     if (!ok) { note.textContent = STR[lang].fill; return; }
     note.textContent = STR[lang].opening;
-    open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(STR[lang].msg(d.nombre, d.email, d.mensaje))}`, '_blank');
+    open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(STR[lang].msg(d.nombre, d.email, (d.servicio ? `[${d.servicio}] ` : '') + d.mensaje))}`, '_blank');
     form.reset();
   });
 
@@ -199,7 +199,7 @@
       px = e.clientX; py = e.clientY; cur.classList.add('on');
       const hit = e.target.closest('a,button,summary,input,textarea,label');
       ts = hit ? hoverScale : 1; cur.classList.toggle('big', !!hit);
-      const t = e.target.closest('.card,blockquote,form,.svc');
+      const t = e.target.closest('.card,.case,blockquote,form,.svc');
       if (t) { const r = t.getBoundingClientRect(); t.style.setProperty('--sx', e.clientX - r.left + 'px'); t.style.setProperty('--sy', e.clientY - r.top + 'px'); }
     });
     root.addEventListener('mouseleave', () => cur.classList.remove('on'));
@@ -221,8 +221,22 @@
   if (!intro || seen || reduce) { intro && intro.remove(); root.classList.add('ready'); }
   else {
     try { sessionStorage.setItem('intro', '1'); } catch (e) {}
-    setTimeout(() => { intro.classList.add('out'); root.classList.add('ready'); }, 1500);
-    setTimeout(() => intro.remove(), 2600);
+    setTimeout(() => { intro.classList.add('out'); root.classList.add('ready'); }, 1000);
+    setTimeout(() => intro.remove(), 1900);
+  }
+
+  /* ---------- Método: la línea avanza con el scroll ---------- */
+  const flow = $('#flow');
+  if (flow) {
+    const steps = $$(':scope > li', flow);
+    const upd = () => {
+      const r = flow.getBoundingClientRect(), nw = parseFloat(getComputedStyle(flow).getPropertyValue('--nw')) || 44;
+      const p = Math.max(0, Math.min(1, (innerHeight * .55 - r.top) / r.height));
+      flow.style.setProperty('--p', p.toFixed(3));
+      const y = nw / 2 + (r.height - nw) * p;
+      steps.forEach(li => li.classList.toggle('on', y >= li.offsetTop + nw / 2 - 1));
+    };
+    upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   }
 
   setLang();
